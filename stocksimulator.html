@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random Stock Price Generator</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f5f7fa;
+        color: #222;
+        padding: 20px;
+        text-align: center;
+    }
+    h1 {
+        color: #0056b3;
+    }
+    #results {
+        margin-top: 20px;
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        width: 350px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    button {
+        margin: 10px;
+        padding: 10px 15px;
+        font-size: 16px;
+        cursor: pointer;
+        border: none;
+        border-radius: 6px;
+        background-color: #007bff;
+        color: white;
+        transition: background 0.2s;
+    }
+    button:hover {
+        background-color: #0056b3;
+    }
+    button:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+    }
+    #log {
+        text-align: left;
+        max-height: 300px;
+        overflow-y: auto;
+        margin-top: 15px;
+        background: #eef3f7;
+        padding: 10px;
+        border-radius: 6px;
+        font-family: monospace;
+    }
+</style>
+</head>
+<body>
+
+<h1>📈 Random Stock Price Generator</h1>
+<p>Simulate two stocks for 20 days — one stable and one volatile.</p>
+
+<div id="results">
+    <h3>Ready to Begin!</h3>
+    <p>Click “Next Day” to start the simulation.</p>
+</div>
+
+<button id="nextDayButton" onclick="simulateNextDay()">Next Day</button>
+<button id="resetButton" onclick="resetSimulation()">Reset</button>
+
+<div id="log"></div>
+
+<script>
+let currentDay = 0;
+let priceA = 50.00;
+let priceB = 50.00;
+const maxDays = 20;
+const avgGain = 1.00;
+
+// Helper function to get a random number within a range
+function randomRange(min, max) {
+    return Math.random() * (max - min) + min;
+}
+
+function simulateNextDay() {
+    if (currentDay >= maxDays) {
+        document.getElementById('results').innerHTML = "<h2>✅ Simulation Complete! (Day 20)</h2>";
+        document.getElementById('nextDayButton').disabled = true;
+        return;
+    }
+
+    currentDay++;
+
+    // Stock A (Low Variability)
+    const variabilityA = randomRange(-0.50, 0.50);
+    const dailyChangeA = avgGain + variabilityA;
+    priceA += dailyChangeA;
+
+    // Stock B (High Variability)
+    const variabilityB = randomRange(-3.00, 3.00);
+    const dailyChangeB = avgGain + variabilityB;
+    priceB += dailyChangeB;
+
+    // Display results
+    const resultsDiv = document.getElementById('results');
+    resultsDiv.innerHTML = `
+        <h3>📅 Day ${currentDay} Valuation</h3>
+        <p><strong>Stock A (Stable):</strong> $${priceA.toFixed(2)}</p>
+        <p><strong>Stock B (Volatile):</strong> $${priceB.toFixed(2)}</p>
+    `;
+
+    // Log history
+    const logDiv = document.getElementById('log');
+    logDiv.innerHTML += `Day ${currentDay}: Stock A = $${priceA.toFixed(2)}, Stock B = $${priceB.toFixed(2)}<br>`;
+
+    // Auto-scroll log
+    logDiv.scrollTop = logDiv.scrollHeight;
+
+    console.log(`Day ${currentDay}: A=${priceA.toFixed(2)}, B=${priceB.toFixed(2)}`);
+}
+
+function resetSimulation() {
+    currentDay = 0;
+    priceA = 50.00;
+    priceB = 50.00;
+    document.getElementById('results').innerHTML = `
+        <h3>Ready to Begin!</h3>
+        <p>Click “Next Day” to start the simulation.</p>
+    `;
+    document.getElementById('log').innerHTML = "";
+    document.getElementById('nextDayButton').disabled = false;
+}
+</script>
+
+</body>
+</html>
